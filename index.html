@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NetLab · Consultoría B2B y software a la medida</title>
+<title>NetLab · Consultoría empresarial y software para empresas B2B</title>
 <meta name="description" content="NetLab diagnostica qué está fallando en tu empresa B2B y lo resuelve — con consultoría especializada, software a la medida o ambos. Colombia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
@@ -144,6 +144,12 @@ header {
   margin-top: 52px; padding-top: 36px; border-top: 1px solid var(--rule-dk);
 }
 .hero-cta { margin-top: 24px; }
+.hero-stack { margin-top: 36px; max-width: 980px; }
+.hero-lead { font-size: clamp(20px,1.9vw,28px); line-height: 1.45; color: rgba(255,255,255,.92); font-weight: 400; }
+.hero-sub { margin-top: 18px; max-width: 70ch; }
+.hero-stack .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.btn.btn-line { background: transparent; border: 1px solid rgba(255,255,255,.45); color: #fff; }
+.btn.btn-line:hover { border-color: #fff; }
 .hero-stats {
   display: grid; grid-template-columns: repeat(3,1fr);
   margin-top: 72px; border-top: 1px solid var(--rule-dk);
@@ -1222,18 +1228,13 @@ footer a:hover { color: var(--orange); }
       Transformamos los retos<br>de tu empresa en<br>
       <span class="hl">oportunidades de crecimiento.</span>
     </h1>
-    <div class="hero-split">
-      <p class="body-dk">
-        En NetLab ayudamos a las empresas a vender mejor, optimizar sus operaciones
-        y aprovechar la tecnología para alcanzar sus objetivos.
+    <div class="hero-stack">
+      <p class="hero-lead">Integramos consultoría empresarial, desarrollo de software e inteligencia artificial para diseñar e implementar soluciones que responden a las necesidades reales de cada negocio.</p>
+      <p class="body-dk hero-sub">Nos especializamos en ayudar a empresas B2B: consultoría empresarial, entrenamiento comercial, software propio y desarrollos a la medida.</p>
+      <p class="hero-cta">
+        <a class="btn" href="#contacto">Agenda un diagnóstico</a>
+        <a class="btn btn-line" href="#productos">Conoce nuestro software</a>
       </p>
-      <div>
-        <p class="body-dk">
-          Integramos consultoría empresarial, desarrollo de software e inteligencia artificial
-          para diseñar e implementar soluciones que responden a las necesidades reales de cada negocio.
-        </p>
-        <p class="hero-cta"><a class="btn" href="#contacto">Agenda un diagnóstico</a></p>
-      </div>
     </div>
   </div>
 </section>
@@ -1379,8 +1380,8 @@ footer a:hover { color: var(--orange); }
           <div class="pl-name">Albus</div>
           <div class="pl-cat">Asistente comercial B2B · WhatsApp</div>
         </div>
-        <div class="pl-desc">Conecta al vendedor en campo con el ERP y CRM directamente desde WhatsApp. Consulta inventario, genera cotizaciones y registra actividades sin salir del chat.</div>
-        <span class="pl-badge beta">Beta activa</span>
+        <div class="pl-desc">Conecta al vendedor en campo con el ERP y CRM directamente desde WhatsApp. Consulta inventario, precios y cartera, genera cotizaciones y registra visitas por nota de voz sin salir del chat. Implementación aproximada de una semana.</div>
+        <span class="pl-badge active">Activo</span>
       </div>
 
       <div class="pl-item reveal reveal-d1" data-prod="firenze">
@@ -1390,7 +1391,7 @@ footer a:hover { color: var(--orange); }
           <div class="pl-name">Firenze</div>
           <div class="pl-cat">CRM · Pipeline comercial B2B</div>
         </div>
-        <div class="pl-desc">Gestión de oportunidades, contactos, actividades y pipeline para equipos comerciales. Integrado con Albus. En uso diario en NetLab.</div>
+        <div class="pl-desc">Gestión de oportunidades, contactos, actividades y pipeline para equipos comerciales. Pensado para ventas largas y técnicas, con calificación BANT y cotizador de ingeniería. Integrado con Albus.</div>
         <span class="pl-badge active">Activo</span>
       </div>
 
@@ -1475,8 +1476,9 @@ footer a:hover { color: var(--orange); }
         Sin PowerPoints que nadie ejecuta.
       </p>
       <div class="mf2-services reveal reveal-d3">
-        <span class="mf2-svc">Consultoría B2B especializada</span>
-        <span class="mf2-svc">Software a la medida</span>
+        <span class="mf2-svc">Consultoría empresarial</span>
+        <span class="mf2-svc">Entrenamiento comercial</span>
+        <span class="mf2-svc">Software propio y a la medida</span>
         <span class="mf2-svc">Automatización con IA</span>
       </div>
     </div>
@@ -1639,7 +1641,7 @@ footer a:hover { color: var(--orange); }
         <div class="sm-title">
           <span class="eyebrow-muted">Metodología propia</span>
           <h2>Método SEMBRAR™</h2>
-          <p class="sm-lead">Siete pasos de venta consultiva B2B, desarrollados desde la experiencia real en campo colombiano.</p>
+          <p class="sm-lead">Nuestro sistema de entrenamiento en venta consultiva B2B. La venta no se fuerza: se facilita.</p>
         </div>
         <div class="sm-letters-row">
           <div class="sm-li" data-si="0"><div class="sm-li-letter">S</div></div>
@@ -1905,6 +1907,7 @@ footer a:hover { color: var(--orange); }
       <div>
         <strong>Servicios</strong>
         Consultoría empresarial<br>
+        Entrenamiento comercial<br>
         Software a la medida<br>
         Automatización con IA<br>
         Método SEMBRAR™
@@ -2402,9 +2405,9 @@ form.querySelectorAll('input, select, textarea').forEach(function(el){
       name: 'Albus',
       cat: 'Asistente comercial B2B · WhatsApp',
       logo: 'images/apps/albus.png',
-      badge: 'beta',
-      badgeLabel: 'Beta activa',
-      desc: 'Albus conecta al vendedor en campo con el ERP y CRM de su empresa directamente desde WhatsApp Business. Sin apps adicionales, sin curvas de aprendizaje: el vendedor chatea con Albus como lo haría con un colega, y Albus consulta el sistema, genera cotizaciones y registra actividades en tiempo real.',
+      badge: 'active',
+      badgeLabel: 'Activo',
+      desc: 'Albus conecta al vendedor en campo con el ERP y CRM de su empresa directamente desde WhatsApp Business. Sin apps adicionales, sin curvas de aprendizaje: el vendedor consulta inventario, precios y cartera, genera cotizaciones y registra visitas por nota de voz — todo sin salir del chat. Implementación aproximada de una semana.',
       strengths: ['Integración nativa con ERP y CRM vía API en tiempo real','Funciona sobre WhatsApp Business — sin app adicional','IA conversacional para respuestas naturales y contextuales','Disponible 24/7, sin dependencia de horario de oficina'],
       benefits: ['Vendedor en campo con acceso a inventario y precios actualizados','Cotizaciones generadas en segundos desde el chat','Registro automático de visitas y actividades en el CRM','Adopción inmediata — cero resistencia al cambio']
     },
@@ -2414,7 +2417,7 @@ form.querySelectorAll('input, select, textarea').forEach(function(el){
       logo: 'images/apps/firenze.png',
       badge: 'active',
       badgeLabel: 'Activo',
-      desc: 'Firenze es el CRM propio de NetLab, diseñado para equipos comerciales B2B que necesitan visibilidad real del pipeline. Gestiona oportunidades, contactos, actividades y etapas del embudo comercial. Se integra directamente con Albus para que el campo y la oficina estén siempre sincronizados.',
+      desc: 'Firenze es el CRM propio de NetLab, diseñado para equipos comerciales B2B con ventas largas y técnicas. Gestiona oportunidades, contactos, actividades y etapas del embudo con calificación BANT y cotizador de ingeniería integrado. Se integra directamente con Albus para que el campo y la oficina estén siempre sincronizados.',
       strengths: ['Pipeline visual por etapas, configurable por etapa de venta','Gestión unificada de contactos, empresas y oportunidades','Integración bidireccional con Albus (WhatsApp)','Actividades, seguimientos y recordatorios integrados'],
       benefits: ['Visibilidad completa del embudo comercial en tiempo real','Equipo comercial alineado en un solo sistema','Histórico completo de cada cliente y oportunidad','Reportes de desempeño por vendedor y etapa']
     },
