@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog · NetLab</title>
+<meta name="description" content="Artículos sobre consultoría B2B, ventas, software e inteligencia artificial para empresas colombianas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:   #1B2847;
+  --navy2:  #263454;
+  --white:  #FFFFFF;
+  --off:    #F5F4F2;
+  --orange: #ED7D31;
+  --slate:  #44546A;
+  --rule-lt: rgba(27,40,71,.12);
+  --ff: "Calibri","Calibri Light",sans-serif;
+  --maxw: 1200px;
+}
+*,*::before,*::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--ff); background: var(--off); color: var(--navy); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1,h2,h3,p { margin: 0; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 48px; }
+@media(max-width:768px){ .wrap { padding: 0 24px; } }
+
+/* NAV */
+header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule-lt);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px; padding: 16px 48px;
+}
+.nav-logo { display: flex; align-items: center; gap: 8px; }
+.nl-icon-wrap { width: 26px; height: 26px; overflow: hidden; display: block; }
+.nl-logo-img  { height: 26px; width: auto; display: block; }
+.nl-wordmark  { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
+.nav-back {
+  font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--slate); display: flex; align-items: center; gap: 6px;
+  transition: color .2s;
+}
+.nav-back:hover { color: var(--navy); }
+.btn {
+  display: inline-block; background: var(--orange); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  padding: 10px 20px; border-radius: 6px; transition: opacity .2s;
+}
+.btn:hover { opacity: .88; }
+
+/* HERO BLOG */
+.blog-hero {
+  background: var(--navy); color: var(--white);
+  padding: clamp(72px,10vh,112px) 0 clamp(48px,7vh,80px);
+  border-bottom: 3px solid var(--orange);
+}
+.blog-eyebrow {
+  font-size: 10px; font-weight: 700; letter-spacing: .22em;
+  text-transform: uppercase; color: var(--orange); display: block; margin-bottom: 16px;
+}
+.blog-hero h1 {
+  font-size: clamp(36px,5vw,64px); line-height: .95; letter-spacing: -.03em;
+  font-weight: 700; margin-bottom: 20px;
+}
+.blog-hero p {
+  font-size: clamp(15px,1.2vw,18px); line-height: 1.65;
+  color: rgba(255,255,255,.65); max-width: 56ch;
+}
+
+/* FILTROS */
+.blog-filters {
+  padding: 32px 0 0;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.filter-btn {
+  font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 20px; border: 1px solid var(--rule-lt);
+  color: var(--slate); background: var(--white); cursor: pointer; transition: all .2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--navy); color: var(--white); border-color: var(--navy);
+}
+
+/* GRILLA */
+.blog-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 28px;
+  padding: 40px 0 80px;
+}
+@media(max-width:900px){ .blog-grid { grid-template-columns: 1fr 1fr; } }
+@media(max-width:580px){ .blog-grid { grid-template-columns: 1fr; } }
+
+.post-card {
+  background: var(--white); border-radius: 14px;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 2px 12px rgba(27,40,71,.07);
+  transition: transform .2s, box-shadow .2s;
+}
+.post-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(27,40,71,.12); }
+
+.post-cover {
+  height: 180px; background: var(--navy2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; letter-spacing: -.02em; font-weight: 700;
+  color: rgba(255,255,255,.12); font-family: "Montserrat",sans-serif;
+  position: relative; overflow: hidden;
+}
+.post-cover-accent {
+  position: absolute; bottom: 0; left: 0; height: 3px;
+  width: 100%; background: var(--orange);
+}
+
+.post-body { padding: 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.post-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--orange);
+}
+.post-title {
+  font-size: clamp(16px,1.4vw,20px); font-weight: 700;
+  line-height: 1.25; letter-spacing: -.02em; color: var(--navy);
+}
+.post-excerpt {
+  font-size: 14px; line-height: 1.65; color: var(--slate); flex: 1;
+}
+.post-meta {
+  font-size: 11px; color: rgba(27,40,71,.4); margin-top: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.post-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.post-link {
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--orange); margin-top: 16px; display: inline-flex; align-items: center; gap: 5px;
+  transition: gap .2s;
+}
+.post-link:hover { gap: 9px; }
+
+/* FOOTER */
+.blog-footer {
+  background: var(--navy); color: rgba(255,255,255,.4);
+  padding: 32px 0; text-align: center;
+  font-size: 12px; letter-spacing: .05em;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.blog-footer a { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <a class="nav-logo" href="index.html" aria-label="NetLab">
+      <span class="nl-icon-wrap"><img src="images/netlab-logo.png" alt="" height="26" class="nl-logo-img"></span>
+      <span class="nl-wordmark">NetLab</span>
+    </a>
+    <a class="nav-back" href="index.html">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Volver al sitio
+    </a>
+    <a class="btn" href="index.html#contacto">Agenda un diagnóstico</a>
+  </div>
+</header>
+
+<section class="blog-hero">
+  <div class="wrap">
+    <span class="blog-eyebrow">Blog NetLab</span>
+    <h1>Perspectivas para empresas<br>que venden y operan mejor.</h1>
+    <p>Consultoría B2B, ventas, software e inteligencia artificial aplicados a empresas colombianas. Sin teoría innecesaria.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="blog-filters">
+    <button class="filter-btn active">Todos</button>
+    <button class="filter-btn">Consultoría B2B</button>
+    <button class="filter-btn">Ventas</button>
+    <button class="filter-btn">Software e IA</button>
+    <button class="filter-btn">Método SEMBRAR™</button>
+  </div>
+
+  <div class="blog-grid">
+
+    <article class="post-card">
+      <div class="post-cover" style="background:#1B2847;">
+        <span style="color:rgba(255,255,255,.08);font-size:80px;">01</span>
+        <div class="post-cover-accent"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag">Consultoría B2B</span>
+        <h2 class="post-title">¿Por qué tu equipo comercial trabaja mucho y vende poco?</h2>
+        <p class="post-excerpt">El problema rara vez es la actitud del vendedor. Casi siempre es un proceso que no está diseñado para escalar. Aquí explicamos cómo diagnosticarlo.</p>
+        <div class="post-meta">
+          <span>NetLab</span>
+          <span class="post-meta-dot"></span>
+          <span>Diciembre 2026</span>
+        </div>
+        <a class="post-link" href="#">Leer artículo <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="post-cover" style="background:#263454;">
+        <span style="color:rgba(255,255,255,.08);font-size:80px;">02</span>
+        <div class="post-cover-accent"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag">Método SEMBRAR™</span>
+        <h2 class="post-title">La venta consultiva B2B en Colombia: qué funciona y qué no</h2>
+        <p class="post-excerpt">Vender en B2B colombiano tiene sus particularidades. El Método SEMBRAR™ nació de esa realidad. Te contamos los principios que lo sostienen.</p>
+        <div class="post-meta">
+          <span>Andrés Vargas</span>
+          <span class="post-meta-dot"></span>
+          <span>Diciembre 2026</span>
+        </div>
+        <a class="post-link" href="#">Leer artículo <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="post-cover" style="background:#1e3060;">
+        <span style="color:rgba(255,255,255,.08);font-size:80px;">03</span>
+        <div class="post-cover-accent"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag">Software e IA</span>
+        <h2 class="post-title">IA para equipos comerciales: lo que sí sirve hoy</h2>
+        <p class="post-excerpt">No toda IA es útil para ventas B2B. En este artículo separamos el ruido de las aplicaciones concretas que ya están generando resultados.</p>
+        <div class="post-meta">
+          <span>NetLab</span>
+          <span class="post-meta-dot"></span>
+          <span>Diciembre 2026</span>
+        </div>
+        <a class="post-link" href="#">Leer artículo <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="post-cover" style="background:#1B2847;">
+        <span style="color:rgba(255,255,255,.08);font-size:80px;">04</span>
+        <div class="post-cover-accent"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag">Ventas</span>
+        <h2 class="post-title">Cómo estructurar un pipeline de ventas B2B que realmente se use</h2>
+        <p class="post-excerpt">Un pipeline que nadie actualiza no sirve de nada. Te mostramos las etapas mínimas, los criterios de avance y cómo hacer que el equipo lo adopte.</p>
+        <div class="post-meta">
+          <span>NetLab</span>
+          <span class="post-meta-dot"></span>
+          <span>Noviembre 2026</span>
+        </div>
+        <a class="post-link" href="#">Leer artículo <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="post-cover" style="background:#263454;">
+        <span style="color:rgba(255,255,255,.08);font-size:80px;">05</span>
+        <div class="post-cover-accent"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag">Consultoría B2B</span>
+        <h2 class="post-title">Diagnóstico comercial: las 5 preguntas que revelan dónde está el cuello de botella</h2>
+        <p class="post-excerpt">Antes de proponer cualquier solución, hay que entender el problema real. Estas cinco preguntas son el punto de partida de todo diagnóstico en NetLab.</p>
+        <div class="post-meta">
+          <span>Andrés Vargas</span>
+          <span class="post-meta-dot"></span>
+          <span>Noviembre 2026</span>
+        </div>
+        <a class="post-link" href="#">Leer artículo <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="post-cover" style="background:#1e3060;">
+        <span style="color:rgba(255,255,255,.08);font-size:80px;">06</span>
+        <div class="post-cover-accent"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag">Software e IA</span>
+        <h2 class="post-title">WhatsApp como herramienta de ventas B2B: guía para equipos comerciales</h2>
+        <p class="post-excerpt">WhatsApp ya es el canal de comunicación principal en Colombia. Te explicamos cómo aprovecharlo sin perder trazabilidad ni control del proceso comercial.</p>
+        <div class="post-meta">
+          <span>NetLab</span>
+          <span class="post-meta-dot"></span>
+          <span>Octubre 2026</span>
+        </div>
+        <a class="post-link" href="#">Leer artículo <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="blog-footer">
+  <div class="wrap">
+    NetLab S.A.S. · <a href="index.html">netlab.com.co</a> · Bogotá, Colombia
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

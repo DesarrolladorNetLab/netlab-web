@@ -652,6 +652,13 @@ footer a:hover { color: var(--orange); }
 .nl-icon-wrap { width: 26px; height: 26px; overflow: hidden; display: block; flex-shrink: 0; }
 .nl-logo-img  { height: 26px; width: auto; max-width: none; display: block; }
 .nl-wordmark  { font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
+.btn-blog {
+  display: inline-flex; align-items: center;
+  font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--white); background: var(--navy); border-radius: 6px;
+  padding: 6px 14px; transition: background .2s; white-space: nowrap;
+}
+.btn-blog:hover { background: var(--slate); }
 .nav-portal {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
@@ -1207,6 +1214,7 @@ footer a:hover { color: var(--orange); }
       <a href="#casos">Casos</a>
       <a href="#ecosistema">Ecosistema</a>
     </nav>
+    <a class="btn-blog" href="blog.html">Blog</a>
     <a class="btn" href="#contacto">Agenda un diagnóstico</a>
     <a class="nav-portal" href="https://tfl.netlab.com.co/" target="_blank" rel="noopener">
       Portal TFL
