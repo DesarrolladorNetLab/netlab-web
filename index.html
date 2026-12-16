@@ -118,9 +118,41 @@ header {
 }
 .btn:hover { background: #c96820; }
 
+.nav-burger {
+  display: none;
+  flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+  width: 36px; height: 36px; background: none; border: none; cursor: pointer; padding: 4px;
+  flex-shrink: 0;
+}
+.nav-burger span {
+  display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px;
+  transition: transform .25s, opacity .25s;
+}
+.nav-burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.is-open span:nth-child(2) { opacity: 0; }
+.nav-burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
 @media(max-width:900px){
-  .nav { padding: 12px 24px; }
-  .nav-links { display: none; }
+  .nav { padding: 12px 24px; gap: 12px; }
+  .nav-burger { display: flex; }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(255,255,255,.98); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--rule-lt);
+    box-shadow: 0 8px 24px rgba(27,40,71,.12);
+    padding: 12px 24px 24px;
+    flex-direction: column; gap: 0; z-index: 59;
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-links a {
+    padding: 14px 0; border-bottom: 1px solid var(--rule-lt);
+    font-size: 13px; letter-spacing: .1em;
+  }
+  .nav-links a:last-child { border-bottom: none; }
+  .nav-links .btn-blog {
+    align-self: flex-start; margin-top: 16px; border-bottom: none; font-size: 10px;
+  }
+  .nav-portal { display: none; }
 }
 
 /* =============================================
@@ -1207,6 +1239,9 @@ footer a:hover { color: var(--orange); }
       </span>
       <span class="nl-wordmark">NetLab</span>
     </a>
+    <button class="nav-burger" id="navBurger" aria-label="Menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
     <nav class="nav-links" id="navLinks">
       <a href="#problema">El problema</a>
       <a href="#sembrar">Método SEMBRAR™</a>
@@ -1935,6 +1970,28 @@ footer a:hover { color: var(--orange); }
    ============================================= */
 var scrollEl  = document.getElementById('scrollProgress');
 var navLinks  = document.querySelectorAll('.nav-links a[href^="#"]');
+
+/* =============================================
+   MENÚ HAMBURGUESA — móvil
+   ============================================= */
+var burger   = document.getElementById('navBurger');
+var mobileNav = document.getElementById('navLinks');
+function closeMenu(){
+  mobileNav.classList.remove('is-open');
+  burger.classList.remove('is-open');
+  burger.setAttribute('aria-expanded','false');
+}
+burger.addEventListener('click', function(){
+  var open = mobileNav.classList.toggle('is-open');
+  burger.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+});
+mobileNav.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', closeMenu);
+});
+document.addEventListener('click', function(e){
+  if(!mobileNav.contains(e.target) && !burger.contains(e.target)) closeMenu();
+});
 var sections  = [];
 
 navLinks.forEach(function(a){
